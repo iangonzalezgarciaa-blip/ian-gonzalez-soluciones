@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="robots" content="noindex">
+<title>Pausas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4eee9);--mut:light-dark(#5b5b5b,#b4aaa3);--line:light-dark(#e6e3df,#33292a);--card:light-dark(#f5f3f0,#1e1716);--acc:#ff4a1c;--mov:light-dark(#111,#f4eee9);--agua:light-dark(#1b63d6,#6aa4ff);--bano:light-dark(#127a3d,#4cc27b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:30px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+button.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{min-height:48px;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:#111;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:30px}header h1 span{color:var(--acc)}
+header small{font-size:13px;color:#cfc7c2;text-align:right}
+.demo{background:var(--acc);color:#fff;font-size:14px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.demo button{min-height:36px;padding:4px 12px;border-color:#fff;color:#fff;font-size:14px}
+main{padding:16px 16px 8px;flex:1}
+section[hidden]{display:none!important}
+.p{background:var(--card);border-radius:22px;padding:18px;margin-bottom:12px;border:3px solid transparent}
+.p.due{border-color:var(--acc);background:light-dark(#fff1ec,#2b1410)}
+.p .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.p .top b{font-size:19px}.p small{color:var(--mut);font-size:14px}
+.p .big{font-size:56px;margin:6px 0 10px}
+.track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--k);transition:width .5s}
+.p.due .track i{background:var(--acc)}
+.p .row{display:flex;gap:10px;align-items:center;margin-top:12px}
+.p .row small{flex:1}
+.p button{min-width:46%;background:var(--k);border-color:var(--k);color:var(--bg)}
+.p.due button{background:var(--acc);border-color:var(--acc);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.p.due button{animation:none}}
+.estado{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.estado button{min-height:40px;padding:6px 14px;font-size:14px;border-width:1px}
+.chip{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;background:var(--line)}
+.chip.ok{background:light-dark(#e3f4ea,#16301f);color:var(--bano)}.chip.mal{background:var(--acc);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+.kpis div{background:var(--card);border-radius:16px;padding:12px}.kpis small{font-size:13px;color:var(--mut)}.kpis .big{font-size:40px}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:130px;margin:10px 0 4px}
+.sem div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:2px}
+.sem i{display:block;border-radius:6px 6px 0 0;background:var(--k)}
+.semL{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mut);text-align:center}
+.ley{display:flex;gap:14px;font-size:13px;color:var(--mut);margin:6px 0 16px;flex-wrap:wrap}
+.ley span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:5px}
+ul.log{list-style:none;padding:0;margin:0}ul.log li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.box{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px}
+.box h3{margin:0 0 8px;font-size:18px}
+.box p{margin:6px 0;font-size:15px;color:var(--mut)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;padding:6px 0}
+.f label{font-size:15px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.sw input{width:26px;height:26px;min-height:0;accent-color:var(--acc)}
+.per{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.per b{display:block}.per small{color:var(--mut);font-size:13px}
+.per .pc{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:30px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+nav button{border:0;min-height:56px;font-size:14px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+nav button svg{width:22px;height:22px}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:528px;margin:0 auto;background:var(--acc);color:#fff;padding:14px 16px;border-radius:16px;font-weight:600;box-shadow:0 10px 30px #0004;display:none;z-index:9}
+.toast.on{display:block}
+.welcome{padding:24px 18px}
+.welcome .hero{background:#111;color:#fff;border-radius:26px;padding:26px 20px;margin-bottom:18px}
+.welcome .hero h1{font-size:44px}.welcome .hero h1 span{color:var(--acc)}
+.welcome .hero p{color:#ddd;margin:10px 0 0}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.tres div{border-radius:14px;padding:10px;font-size:13px;background:#222}
+.tres b{display:block;font-size:15px}
+.tres .a{border-top:4px solid #fff}.tres .b{border-top:4px solid #6aa4ff}.tres .c{border-top:4px solid #4cc27b}
+textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:14px/1.4 ui-monospace,monospace}
+.nota{font-size:13px;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Pau<span>sas</span></h1><small id="hHora"></small></header>
+<div class="demo" id="demoBar" hidden><span>Demostración: 1 minuto pasa en 1 segundo</span><button id="demoOff">Salir</button></div>
+
+<section id="vBien" class="welcome" hidden>
+  <div class="hero">
+    <h1>Muévete, toma agua, <span>no aguantes</span>.</h1>
+    <p>Una app que te avisa cuando llevas mucho rato sentado, cuándo tomar agua y cuándo pasar al baño. Tus datos quedan en tu teléfono.</p>
+    <div class="tres"><div class="a"><b>Levántate</b>cada 45 min</div><div class="b"><b>Agua</b>cada 60 min</div><div class="c"><b>Baño</b>cada 2 horas</div></div>
+  </div>
+  <div class="stack">
+    <label for="wNom">¿Cómo te llamas?</label>
+    <input id="wNom" autocomplete="given-name" placeholder="Tu nombre">
+    <button class="pri" id="wGo">Empezar</button>
+    <button id="wDemo">Ver la demostración primero</button>
+    <p class="nota">Gratis y sin cuentas. No se envía nada a ningún servidor.</p>
+  </div>
+</section>
+
+<main id="main" hidden>
+<section id="vHoy">
+  <div class="estado"><span class="chip" id="chip"></span><button id="bPausa">En reunión 30 min</button><button id="bAvisos">Activar avisos</button></div>
+  <div id="cards"></div>
+</section>
+
+<section id="vReg" hidden>
+  <h2>Mi registro</h2>
+  <div class="kpis" id="kHoy"></div>
+  <div class="box">
+    <h3>Últimos 7 días</h3>
+    <div class="sem" id="sem"></div><div class="semL" id="semL"></div>
+    <div class="ley"><span style="--k:var(--mov)">Levantarse</span><span style="--k:var(--agua)">Agua</span><span style="--k:var(--bano)">Baño</span></div>
+  </div>
+  <div class="box">
+    <h3>Enviar mi registro</h3>
+    <p>Para el estudio: envía tus datos a quien lleva la investigación. Viajan por WhatsApp, no por un servidor.</p>
+    <label class="sw">Incluir las idas al baño<input type="checkbox" id="incBano"></label>
+    <div class="stack"><button class="pri" id="bWa">Enviar por WhatsApp</button><button id="bCopy">Copiar código</button></div>
+  </div>
+  <div class="box"><h3>Hoy</h3><ul class="log" id="log"></ul></div>
+</section>
+
+<section id="vInv" hidden>
+  <h2>Investigación</h2>
+  <p class="nota" id="invNota">Aquí se juntan los registros que te envían los participantes.</p>
+  <div class="kpis" id="kInv"></div>
+  <div class="box"><h3>Participantes</h3><div id="lista"></div></div>
+  <div class="box">
+    <h3>Agregar un registro</h3>
+    <p>Pega aquí el código que te llegó por WhatsApp.</p>
+    <textarea id="code" placeholder="PAUSAS1:..."></textarea>
+    <div class="stack" style="margin-top:10px"><button class="pri" id="bImp">Agregar</button></div>
+  </div>
+  <div class="box">
+    <h3>Ajustes de los avisos</h3>
+    <div class="f"><label for="aMov">Levantarse cada (min)</label><input type="number" id="aMov" min="10" max="180" inputmode="numeric"></div>
+    <div class="f"><label for="aAgua">Agua cada (min)</label><input type="number" id="aAgua" min="10" max="240" inputmode="numeric"></div>
+    <div class="f"><label for="aBano">Baño cada (min)</label><input type="number" id="aBano" min="30" max="300" inputmode="numeric"></div>
+    <div class="f"><label for="aIni">Inicio de jornada</label><input type="time" id="aIni"></div>
+    <div class="f"><label for="aFin">Fin de jornada</label><input type="time" id="aFin"></div>
+    <div class="f"><label for="aNom">Tu nombre</label><input id="aNom"></div>
+  </div>
+  <div class="stack"><button id="bDemo">Ver la demostración</button><button id="bBorrar">Borrar mis datos</button></div>
+  <p class="nota" style="margin-top:14px">Hecho por Trivex.</p>
+</section>
+</main>
+</div>
+
+<nav id="nav" hidden><div>
+  <button data-v="vHoy" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Pausas</button>
+  <button data-v="vReg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Mi registro</button>
+  <button data-v="vInv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg>Investigación</button>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const K='pausas.v2';
+const T=[
+  {id:'mov',nom:'Levántate',hecho:'Ya me levanté',txt:'Párate, estira las piernas y camina un par de minutos.',k:'var(--mov)',aj:'mov',hace:'Sentado hace'},
+  {id:'agua',nom:'Toma agua',hecho:'Tomé agua',txt:'Un vaso de agua. Si no tienes cerca, ve a buscarla.',k:'var(--agua)',aj:'agua',hace:'Último vaso hace'},
+  {id:'bano',nom:'Pasa al baño',hecho:'Ya fui',txt:'Un recordatorio suave: no aguantes por terminar algo.',k:'var(--bano)',aj:'bano',hace:'Última vez hace'}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=60000;
+const real=()=>Date.now();
+let s;
+const base=()=>({v:2,n:'',aj:{mov:45,agua:60,bano:120,ini:'09:00',fin:'18:00'},last:{mov:0,agua:0,bano:0},reg:[],pausa:0,incBano:false,demo:null,grupo:[],vista:'vHoy'});
+try{s=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!s||s.v!==2)s=null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const now=()=>s&&s.demo?s.demo.v+(real()-s.demo.r)*60:real();
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hora=t=>new Date(t).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
+const fmt=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/3600000),m=Math.floor(ms/M)%60;return h?h+' h '+String(m).padStart(2,'0')+' min':m+' min'};
+const per=id=>s.aj[id]*M;
+const mins=hhmm=>{const [h,m]=String(hhmm||'0:0').split(':').map(Number);return h*60+(m||0)};
+const enJornada=t=>{const d=new Date(t),x=d.getHours()*60+d.getMinutes();return x>=mins(s.aj.ini)&&x<mins(s.aj.fin)};
+const debe=id=>now()-s.last[id]>=per(id);
+let tt;function toast(x){const e=$('toast');e.textContent=x;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3500)}
+
+/* datos de ejemplo */
+function ejemploGrupo(){
+  const hoy=new Date();const dias=[];for(let i=6;i>=0;i--){const d=new Date(hoy);d.setDate(d.getDate()-i);dias.push(dkey(d.getTime()))}
+  const g=[['Camila',[7,6],[6,7],[3,4]],['Jorge',[3,5],[4,5],[2,3]],['Valentina',[8,9],[7,8],[3,4]],['Diego',[5,7],[5,6],[2,4]],['Fernanda',[2,4],[3,5],[2,3]]];
+  let seed=7;const rnd=(a,b)=>{seed=(seed*9301+49297)%233280;return a+Math.floor(seed/233280*(b-a+1))};
+  return g.map(([n,mv,ag,ba])=>({n,d:Object.fromEntries(dias.map(k=>[k,{mov:rnd(...mv),agua:rnd(...ag),bano:rnd(...ba)}]))}));
+}
+function regEjemplo(){
+  const r=[];const t=real();for(let i=6;i>=1;i--){const d=new Date(t);d.setDate(d.getDate()-i);d.setHours(9,0,0,0);
+    const n={mov:4+i%4,agua:4+(i*3)%4,bano:2+i%2};for(const k in n)for(let j=0;j<n[k];j++)r.push({t:k,h:d.getTime()+(j+1)*Math.floor(8*60/(n[k]+1))*M})}
+  return r;
+}
+
+/* sonido, vibración, notificación */
+let ctx;
+function beep(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.7);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.7)}catch(e){}}
+let swReg=null;
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{})}
+function notificar(x){
+  try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(e){}
+  beep();
+  try{if(window.Notification&&Notification.permission==='granted'){
+    const o={body:x.txt,icon:'icon-192.png',tag:'pausa-'+x.id,renotify:true,vibrate:[300,120,300]};
+    if(swReg&&swReg.showNotification)swReg.showNotification(x.nom,o);else new Notification(x.nom,o)}}catch(e){}
+}
+function avisosTxt(){
+  const b=$('bAvisos');
+  if(!window.Notification){b.textContent='Avisos con sonido';b.dataset.st='na';return}
+  b.hidden=Notification.permission==='granted';b.textContent=Notification.permission==='denied'?'Avisos bloqueados':'Activar avisos';
+}
+
+/* pantalla Pausas */
+function pintaCards(){
+  $('cards').innerHTML=T.map(x=>`<article class="p" id="c-${x.id}" style="--k:${x.k}">
+   <div class="top"><b>${x.nom}</b><small id="s-${x.id}"></small></div>
+   <div class="big" id="n-${x.id}"></div>
+   <div class="track"><i id="b-${x.id}"></i></div>
+   <div class="row"><small>${x.txt}</small><button data-t="${x.id}">${x.hecho}</button></div></article>`).join('');
+}
+const avisado={};
+function tick(){
+  const t=now();
+  $('hHora').textContent=(s.n?esc(s.n)+' · ':'')+hora(t);
+  if($('main').hidden)return;
+  const pausado=s.pausa>t,jor=enJornada(t);
+  const chip=$('chip');
+  if(pausado){chip.className='chip';chip.textContent='En reunión hasta '+hora(s.pausa)}
+  else if(!jor){chip.className='chip';chip.textContent='Fuera de jornada ('+s.aj.ini+' a '+s.aj.fin+')'}
+  else{const p=T.filter(x=>debe(x.id));chip.className='chip '+(p.length?'mal':'ok');chip.textContent=p.length?'Te toca una pausa':'Vas al día'}
+  $('bPausa').textContent=pausado?'Terminar reunión':'En reunión 30 min';
+  for(const x of T){
+    const pas=t-s.last[x.id],lim=per(x.id),d=pas>=lim&&!pausado&&jor,c=$('c-'+x.id);if(!c)continue;
+    c.classList.toggle('due',d);
+    $('n-'+x.id).textContent=d?'¡Ahora!':pausado?'En pausa':!jor?'Descanso':'en '+fmt(lim-pas);
+    $('s-'+x.id).textContent=x.hace+' '+fmt(pas);
+    $('b-'+x.id).style.width=Math.min(100,pas/lim*100)+'%';
+    if(d&&!avisado[x.id]){avisado[x.id]=1;notificar(x)}
+    if(!d)avisado[x.id]=0;
+  }
+  if(!$('vReg').hidden)pintaReg(false);
+  if(!$('vInv').hidden&&s.demo)simula();
+}
+function hacer(id){
+  const t=now();s.last[id]=t;s.reg.push({t:id,h:t});
+  const lim=now()-35*864e5;s.reg=s.reg.filter(r=>r.h>lim);
+  save();const x=T.find(x=>x.id===id);toast('Bien. '+x.hecho+' a las '+hora(t)+'.');tick();
+}
+
+/* pantalla Registro */
+function porDia(){const o={};for(const r of s.reg){const k=dkey(r.h);(o[k]=o[k]||{mov:0,agua:0,bano:0})[r.t]++}return o}
+function pintaReg(full=true){
+  const pd=porDia(),hk=dkey(now()),h=pd[hk]||{mov:0,agua:0,bano:0};
+  $('kHoy').innerHTML=T.map(x=>`<div><small>${x.id==='mov'?'Levantadas':x.id==='agua'?'Vasos de agua':'Idas al baño'}</small><div class="big">${h[x.id]}</div></div>`).join('');
+  if(!full)return;
+  const dias=[];for(let i=6;i>=0;i--){const d=new Date(now());d.setDate(d.getDate()-i);dias.push(d)}
+  const max=Math.max(4,...dias.map(d=>{const v=pd[dkey(d.getTime())];return v?v.mov+v.agua+v.bano:0}));
+  $('sem').innerHTML=dias.map(d=>{const v=pd[dkey(d.getTime())]||{mov:0,agua:0,bano:0};return '<div>'+['bano','agua','mov'].map(k=>`<i style="--k:var(--${k});height:${v[k]/max*100}%"></i>`).join('')+'</div>'}).join('');
+  $('semL').innerHTML=dias.map(d=>'<span>'+d.toLocaleDateString('es-CL',{weekday:'short'}).replace('.','')+'</span>').join('');
+  const hoyR=s.reg.filter(r=>dkey(r.h)===hk).slice(-12).reverse();
+  $('log').innerHTML=hoyR.map(r=>`<li><span>${esc(T.find(x=>x.id===r.t).hecho)}</span><span>${hora(r.h)}</span></li>`).join('')||'<li><span>Todavía no registras pausas hoy.</span></li>';
+  $('incBano').checked=!!s.incBano;
+}
+function codigo(){
+  const pd=porDia(),d={};
+  Object.keys(pd).sort().slice(-14).forEach(k=>{d[k]={mov:pd[k].mov,agua:pd[k].agua};if(s.incBano)d[k].bano=pd[k].bano});
+  const j=JSON.stringify({n:s.n||'Participante',d});
+  return 'PAUSAS1:'+btoa(unescape(encodeURIComponent(j)));
+}
+function resumenTxt(){
+  const pd=porDia(),ks=Object.keys(pd).sort().slice(-7);
+  const sum=k=>ks.reduce((a,d)=>a+(pd[d][k]||0),0);
+  let t=`Mi registro de pausas (${ks.length} días): ${sum('mov')} levantadas, ${sum('agua')} vasos de agua`;
+  if(s.incBano)t+=`, ${sum('bano')} idas al baño`;
+  return t+'.\nCódigo para la app:\n'+codigo();
+}
+
+/* pantalla Investigación */
+function pintaInv(){
+  const g=s.grupo;
+  $('invNota').textContent=g.length?(s.demo?'Datos de ejemplo: cinco participantes de una oficina.':'Registros que te han enviado los participantes.'):'Todavía no hay registros. Cuando un participante toque "Enviar por WhatsApp", pega aquí su código.';
+  const stats=g.map(p=>{const ds=Object.values(p.d);const n=ds.length||1;const mv=ds.reduce((a,v)=>a+(v.mov||0),0)/n,ag=ds.reduce((a,v)=>a+(v.agua||0),0)/n;
+    const metaMv=Math.max(1,Math.floor((mins(s.aj.fin)-mins(s.aj.ini))/s.aj.mov)),metaAg=Math.max(1,Math.floor((mins(s.aj.fin)-mins(s.aj.ini))/s.aj.agua));
+    return {n:p.n,dias:ds.length,mv,ag,pc:Math.min(100,Math.round((mv/metaMv+ag/metaAg)/2*100))}});
+  const prom=k=>stats.length?stats.reduce((a,x)=>a+x[k],0)/stats.length:0;
+  $('kInv').innerHTML=`<div><small>Participantes</small><div class="big">${g.length}</div></div><div><small>Levantadas por día</small><div class="big">${prom('mv').toFixed(1)}</div></div><div><small>Vasos por día</small><div class="big">${prom('ag').toFixed(1)}</div></div>`;
+  $('lista').innerHTML=stats.map((x,i)=>`<div class="per"><div><b>${esc(x.n)}</b><small>${x.dias} días · ${x.mv.toFixed(1)} levantadas y ${x.ag.toFixed(1)} vasos al día</small></div><div style="text-align:right"><div class="pc" style="color:${x.pc<50?'var(--acc)':'inherit'}">${x.pc}%</div><small>cumple</small></div></div>`).join('')||'<p class="nota">Sin participantes todavía.</p>';
+  for(const k of['mov','agua','bano'])$('a'+k[0].toUpperCase()+k.slice(1)).value=s.aj[k];
+  $('aIni').value=s.aj.ini;$('aFin').value=s.aj.fin;$('aNom').value=s.n;
+}
+function simula(){
+  // en demostración, los participantes de ejemplo van sumando pausas hoy
+  const hk=dkey(now());
+  for(const p of s.grupo){p.d[hk]=p.d[hk]||{mov:0,agua:0,bano:0};if(Math.random()<.06)p.d[hk].mov++;if(Math.random()<.05)p.d[hk].agua++}
+  if(Math.random()<.2)pintaInv();
+}
+
+/* navegación */
+function ver(v){
+  s.vista=v;save();
+  for(const id of['vHoy','vReg','vInv'])$(id).hidden=id!==v;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
+  if(v==='vReg')pintaReg();if(v==='vInv')pintaInv();
+  scrollTo(0,0);
+}
+function arranca(){
+  $('vBien').hidden=true;$('main').hidden=false;$('nav').hidden=false;
+  $('demoBar').hidden=!s.demo;
+  pintaCards();avisosTxt();ver(s.vista||'vHoy');tick();
+}
+function empezar(demo){
+  const n=$('wNom').value.trim();
+  if(!demo&&!n){$('wNom').focus();return toast('Escribe tu nombre para empezar.')}
+  const old=s;s=base();s.n=n||(old&&old.n)||'';
+  const t=real();
+  if(demo){const d0=new Date(t);d0.setHours(10,15,0,0);const v=d0.getTime();s.demo={v,r:t};s.n=s.n||'Camila';s.grupo=ejemploGrupo();s.reg=regEjemplo();s.last={mov:v-38*M,agua:v-25*M,bano:v-70*M}}
+  else{s.last={mov:t,agua:t,bano:t};s.grupo=old&&!old.demo?old.grupo:[]}
+  save();arranca();toast(demo?'Demostración lista: mira cómo corre el tiempo.':'Listo, '+s.n+'. Te avisaré cuando toque una pausa.');
+}
+
+/* eventos */
+$('wGo').onclick=()=>empezar(false);
+$('wDemo').onclick=()=>empezar(true);
+$('wNom').onkeydown=e=>{if(e.key==='Enter')empezar(false)};
+$('bDemo').onclick=()=>{$('wNom').value=s.n||'';empezar(true)};
+$('demoOff').onclick=()=>{s=null;try{localStorage.removeItem(K)}catch(e){}$('main').hidden=true;$('nav').hidden=true;$('demoBar').hidden=true;$('vBien').hidden=false;$('wNom').value=''};
+$('cards').onclick=e=>{const b=e.target.closest('button[data-t]');if(b)hacer(b.dataset.t)};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button[data-v]');if(b)ver(b.dataset.v)};
+$('bPausa').onclick=()=>{s.pausa=s.pausa>now()?0:now()+30*M;save();tick();toast(s.pausa?'Avisos en pausa por 30 minutos.':'Avisos activos otra vez.')};
+$('bAvisos').onclick=async()=>{beep();try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}
+  if(!window.Notification)return toast('Este teléfono avisará con sonido y vibración mientras la app esté abierta.');
+  try{const r=await Notification.requestPermission();avisosTxt();toast(r==='granted'?'Avisos activados.':'Sin permiso de avisos: usaré sonido y vibración con la app abierta.')}catch(e){toast('Este navegador no permite avisos aquí: usaré sonido y vibración.')}};
+$('incBano').onchange=e=>{s.incBano=e.target.checked;save()};
+$('bWa').onclick=()=>{const u='https://wa.me/?text='+encodeURIComponent(resumenTxt());const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(codigo());toast('Código copiado.')}catch(e){$('code').value=codigo();ver('vInv');toast('No pude copiar: el código quedó en Investigación.')}};
+$('bImp').onclick=()=>{
+  const v=$('code').value.trim(),m=v.match(/PAUSAS1:([A-Za-z0-9+/=]+)/);
+  if(!m)return toast('No encontré un código válido.');
+  try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!o||typeof o.n!=='string'||typeof o.d!=='object')throw 0;
+    const n=String(o.n).slice(0,40),d={};for(const k of Object.keys(o.d).slice(-31)){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const x=o.d[k]||{};d[k]={mov:+x.mov||0,agua:+x.agua||0,bano:+x.bano||0}}
+    const i=s.grupo.findIndex(p=>p.n===n);if(i>=0)s.grupo[i].d=Object.assign(s.grupo[i].d,d);else s.grupo.push({n,d});
+    save();$('code').value='';pintaInv();toast('Registro de '+n+' agregado.')}catch(e){toast('El código está incompleto. Pídele que lo envíe de nuevo.')}};
+for(const k of['mov','agua','bano']){const el=$('a'+k[0].toUpperCase()+k.slice(1));el.onchange=()=>{const v=Math.max(+el.min,Math.min(+el.max,+el.value||s.aj[k]));s.aj[k]=v;el.value=v;save();toast('Guardado.')}}
+$('aIni').onchange=e=>{s.aj.ini=e.target.value||'09:00';save()};
+$('aFin').onchange=e=>{s.aj.fin=e.target.value||'18:00';save()};
+$('aNom').onchange=e=>{s.n=e.target.value.trim().slice(0,40);save();tick()};
+let borrarArm=0;
+$('bBorrar').onclick=()=>{if(Date.now()-borrarArm>4000){borrarArm=Date.now();$('bBorrar').textContent='Toca otra vez para borrar todo';return}
+  s=null;try{localStorage.removeItem(K)}catch(e){}location.reload()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&s&&!$('main').hidden)tick()});
+
+/* inicio */
+if(s&&s.n!==undefined&&(s.n||s.demo))arranca();else{s=base();$('vBien').hidden=false}
+setInterval(()=>{if(s&&!$('main').hidden)tick()},1000);
+}
+</script>
+</body>
+</html>
