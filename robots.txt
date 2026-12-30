@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pausas/
+Disallow: /demos/
+
+Sitemap: https://iangonzalezgarciaa-blip.github.io/ian-gonzalez-soluciones/sitemap.xml
